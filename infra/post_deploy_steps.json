@@ -1,0 +1,20 @@
+[
+  {
+    "service": "lambda",
+    "resource_name": "aws_lambda_function.api_to_s3",
+    "terraform_output_refs": {
+      "function_name": "lambda_function_name",
+      "function_arn": "lambda_function_arn",
+      "role_arn": "lambda_execution_role_arn",
+      "bucket_name": "s3_bucket_name",
+      "artifact_key": "test_artifact_s3_key"
+    },
+    "action": "replace_artifact",
+    "artifact": {
+      "type": "zip",
+      "test_s3_path": "s3://data-pipeline-${random_suffix}/scripts/lambda_test_package.zip",
+      "description": "Replace the Terraform TEST Lambda zip with the real runtime package in the CI/CD pipeline."
+    },
+    "notes": "Build the production Lambda package externally, upload it to the same S3 bucket under scripts/, then update aws_lambda_function.api_to_s3 to point to the real artifact. Keep the output/ prefix for runtime writes."
+  }
+]
